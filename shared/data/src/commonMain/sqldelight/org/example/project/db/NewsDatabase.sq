@@ -1,0 +1,38 @@
+CREATE TABLE SourceEntity (
+    id TEXT PRIMARY KEY NOT NULL,
+    name TEXT NOT NULL,
+    category TEXT NOT NULL,
+    country TEXT,
+    description TEXT,
+    language TEXT,
+    url TEXT
+);
+
+CREATE TABLE ArticleEntity (
+    url TEXT PRIMARY KEY NOT NULL,
+    sourceId TEXT NOT NULL,
+    title TEXT NOT NULL,
+    description TEXT,
+    urlToImage TEXT,
+    publishedAt TEXT,
+    content TEXT,
+    author TEXT,
+    FOREIGN KEY(sourceId) REFERENCES SourceEntity(id) ON DELETE CASCADE
+);
+
+insertSource:
+INSERT OR REPLACE INTO SourceEntity(id, name, category, country, description, language, url)
+VALUES (?, ?, ?, ?, ?, ?, ?);
+
+getSourcesByCategory:
+SELECT * FROM SourceEntity WHERE category = ?;
+
+insertArticle:
+INSERT OR REPLACE INTO ArticleEntity(url, sourceId, title, description, urlToImage, publishedAt, content, author)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?);
+
+getNewsBySource:
+SELECT * FROM ArticleEntity WHERE sourceId = ?;
+
+deleteAllArticles:
+DELETE FROM ArticleEntity;
